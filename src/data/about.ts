@@ -3,12 +3,20 @@ import type { Localized, Photo } from "./types";
 // Marcação: **palavra** vira destaque em seaglass-ink.
 export const aboutParagraphs: Localized[] = [
   {
-    pt: "Olá! Sou o **Phedro**, **desenvolvedor backend Java** apaixonado por sistemas escaláveis e computação em nuvem. Atuo na Global Code — The Developer's Conference, construindo e sustentando sistemas de alto tráfego com Spring Boot, Quarkus e AWS.",
-    en: "Hello! I'm **Phedro**, a **Java backend developer** passionate about scalable systems and cloud computing. I work at Global Code — The Developer's Conference, building and maintaining high-traffic systems with Spring Boot, Quarkus, and AWS.",
+    pt: "Olá! Sou o **Phedro**, **desenvolvedor de software Java** com experiência em plataformas de alto tráfego, APIs REST e sistemas distribuídos que atendem dezenas de milhares de participantes. Ao longo da carreira, foquei em resolver desafios complexos de **performance, escalabilidade e confiabilidade**, entregando soluções que reduzem custos e tempo de espera.",
+    en: "Hello! I'm **Phedro**, a **Java software developer** with experience in high-traffic platforms, REST APIs, and distributed systems serving tens of thousands of participants. Throughout my career, I've focused on solving complex **performance, scalability, and reliability** challenges, delivering solutions that reduce costs and waiting times.",
   },
   {
-    pt: "No **back-end**, trabalho com Java, Spring Boot, Quarkus e arquitetura de microsserviços com mensageria (Kafka), sempre com foco em performance e boas práticas. No **front-end**, utilizo React e TypeScript para complementar as soluções que construo.",
-    en: "On the **back end**, I work with Java, Spring Boot, Quarkus, and microservices architecture with messaging (Kafka), always focused on performance and best practices. On the **front end**, I use React and TypeScript to complement the solutions I build.",
+    pt: "Reduzi o tempo de check-in dos eventos em cerca de **89%**, de 90 para menos de 10 segundos por participante, com uma solução em Java e Quarkus. Eliminei gargalos de performance trocando **mais de 100 consultas SQL por uma só** em operações críticas. Também projetei uma arquitetura **multi-tenant**, implementei cobrança por assinatura com Stripe e acabei com quedas recorrentes em produção automatizando a renovação de certificados TLS.",
+    en: "I reduced event check-in time by approximately **89%**, from 90 to under 10 seconds per participant, with a solution built in Java and Quarkus. I eliminated performance bottlenecks by reducing **over 100 SQL queries to a single one** in critical operations. I also designed a **multi-tenant** architecture, implemented subscription billing with Stripe, and eliminated recurring production outages by automating TLS certificate renewal.",
+  },
+  {
+    pt: "Minha stack principal é **Java 11+, Spring Boot 2+ e Quarkus**, com microsserviços, PostgreSQL e JPA/Hibernate, além de testes automatizados com JUnit e Mockito, AWS, Docker, CI/CD e observabilidade. No **front-end**, trabalho com React, Angular e TypeScript, aplicando Clean Code, SOLID e boas práticas de engenharia de software.",
+    en: "My core stack is **Java 11+, Spring Boot 2+, and Quarkus**, with microservices, PostgreSQL, and JPA/Hibernate, plus automated testing with JUnit and Mockito, AWS, Docker, CI/CD, and observability. On the **front end**, I work with React, Angular, and TypeScript, applying Clean Code, SOLID principles, and software engineering best practices.",
+  },
+  {
+    pt: "Valorizo autonomia e busco crescer assumindo mais responsabilidade em decisões de arquitetura, integrações, segurança, infraestrutura e operação em produção. Também valorizo colaboração e compartilhar conhecimento, sempre melhorando minhas habilidades técnicas para entregar soluções que gerem **valor real para o negócio**.",
+    en: "I value autonomy and keep looking for opportunities to grow by taking on greater responsibilities in architectural decisions, integrations, security, infrastructure, and production operations. I also value collaboration and knowledge sharing, always improving my technical skills to deliver solutions that create **real business value**.",
   },
 ];
 
@@ -29,8 +37,9 @@ export type ToolGroup = { name: Localized; tags: string[] };
 
 export const toolbox: ToolGroup[] = [
   { name: { pt: "Backend", en: "Backend" }, tags: ["java", "spring-boot", "quarkus", "spring-security", "keycloak", "kafka"] },
-  { name: { pt: "Cloud", en: "Cloud" }, tags: ["aws", "ecs", "sqs", "lambda", "cloudformation", "docker", "nginx"] },
+  { name: { pt: "Cloud", en: "Cloud" }, tags: ["aws", "ecs", "sqs", "lambda", "cloudwatch", "cloudformation", "docker", "nginx", "ci-cd"] },
   { name: { pt: "Dados", en: "Data" }, tags: ["postgresql", "jpa", "hibernate"] },
+  { name: { pt: "Testes", en: "Testing" }, tags: ["junit", "mockito", "jmeter"] },
   { name: { pt: "Front", en: "Front" }, tags: ["react", "typescript", "angular", "tailwind"] },
   { name: { pt: "Ferramentas & Segurança", en: "Tools & Security" }, tags: ["github", "security"] },
 ];
