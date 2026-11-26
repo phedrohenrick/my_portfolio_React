@@ -25,7 +25,7 @@ const Home = () => {
               : "Phedro Henrick, desenvolvedor backend Java e cloud na Global Code (TDC). Experiência, projetos e como estudo."
           }
         />
-        <link rel="canonical" href="https://www.phedrohenrick-portifolio.com.br" />
+        <link rel="canonical" href="https://www.phedev.com.br" />
       </Helmet>
       <Hero />
       <About />

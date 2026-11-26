@@ -57,7 +57,7 @@ const ArticlePage = () => {
 
   if (!article) return <Navigate to="/" replace />;
 
-  const url = `https://www.phedrohenrick-portifolio.com.br/artigos/${article.slug}`;
+  const url = `https://www.phedev.com.br/artigos/${article.slug}`;
 
   return (
     <main id="top">
