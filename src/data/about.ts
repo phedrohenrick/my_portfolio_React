@@ -3,20 +3,16 @@ import type { Localized, Photo } from "./types";
 // Marcação: **palavra** vira destaque em seaglass-ink.
 export const aboutParagraphs: Localized[] = [
   {
-    pt: "Olá! Sou o **Phedro**, **desenvolvedor de software Java** com experiência em plataformas de alto tráfego, APIs REST e sistemas distribuídos que atendem dezenas de milhares de participantes. Ao longo da carreira, foquei em resolver desafios complexos de **performance, escalabilidade e confiabilidade**, entregando soluções que reduzem custos e tempo de espera.",
-    en: "Hello! I'm **Phedro**, a **Java software developer** with experience in high-traffic platforms, REST APIs, and distributed systems serving tens of thousands of participants. Throughout my career, I've focused on solving complex **performance, scalability, and reliability** challenges, delivering solutions that reduce costs and waiting times.",
+    pt: "Sou o **Phedro**, **desenvolvedor Java backend** numa plataforma de inscrições, pagamentos e credenciamento que atende **dezenas de milhares de participantes** por evento.",
+    en: "I'm **Phedro**, a **Java backend developer** on a registration, payments, and check-in platform serving **tens of thousands of attendees** per event.",
   },
   {
-    pt: "Reduzi o tempo de check-in dos eventos em cerca de **89%**, de 90 para menos de 10 segundos por participante, com uma solução em Java e Quarkus. Eliminei gargalos de performance trocando **mais de 100 consultas SQL por uma só** em operações críticas. Também projetei uma arquitetura **multi-tenant**, implementei cobrança por assinatura com Stripe e acabei com quedas recorrentes em produção automatizando a renovação de certificados TLS.",
-    en: "I reduced event check-in time by approximately **89%**, from 90 to under 10 seconds per participant, with a solution built in Java and Quarkus. I eliminated performance bottlenecks by reducing **over 100 SQL queries to a single one** in critical operations. I also designed a **multi-tenant** architecture, implemented subscription billing with Stripe, and eliminated recurring production outages by automating TLS certificate renewal.",
+    pt: "Trabalho com **Java 17/21, Spring Boot e Quarkus**, microsserviços REST, Apache Kafka e AWS, do desenho da solução ao deploy com CI/CD e testes automatizados.",
+    en: "I work with **Java 17/21, Spring Boot, and Quarkus**, REST microservices, Apache Kafka, and AWS, from solution design to deployment with CI/CD and automated tests.",
   },
   {
-    pt: "Minha stack principal é **Java 11+, Spring Boot 2+ e Quarkus**, com microsserviços, PostgreSQL e JPA/Hibernate, além de testes automatizados com JUnit e Mockito, AWS, Docker, CI/CD e observabilidade. No **front-end**, trabalho com React, Angular e TypeScript, aplicando Clean Code, SOLID e boas práticas de engenharia de software.",
-    en: "My core stack is **Java 11+, Spring Boot 2+, and Quarkus**, with microservices, PostgreSQL, and JPA/Hibernate, plus automated testing with JUnit and Mockito, AWS, Docker, CI/CD, and observability. On the **front end**, I work with React, Angular, and TypeScript, applying Clean Code, SOLID principles, and software engineering best practices.",
-  },
-  {
-    pt: "Valorizo autonomia e busco crescer assumindo mais responsabilidade em decisões de arquitetura, integrações, segurança, infraestrutura e operação em produção. Também valorizo colaboração e compartilhar conhecimento, sempre melhorando minhas habilidades técnicas para entregar soluções que gerem **valor real para o negócio**.",
-    en: "I value autonomy and keep looking for opportunities to grow by taking on greater responsibilities in architectural decisions, integrations, security, infrastructure, and production operations. I also value collaboration and knowledge sharing, always improving my technical skills to deliver solutions that create **real business value**.",
+    pt: "Também participo do planejamento do fluxo de desenvolvimento e uso **IA** para ganhar produtividade e qualidade de código.",
+    en: "I also help plan the development workflow and use **AI tools** to boost productivity and code quality.",
   },
 ];
 
