@@ -33,7 +33,7 @@ export const projects: Project[] = [
   },
   {
     id: "mineradora",
-    title: "mineradora-quarkus",
+    title: "Comunicação assíncrona com apache kafka",
     summary: {
       pt: "Microsserviços em Quarkus que trocam eventos pelo Kafka para cruzar propostas de compra com a cotação do dólar.",
       en: "Quarkus microservices exchanging Kafka events to match purchase proposals with the dollar exchange rate.",
