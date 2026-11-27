@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#013f47"/>
+      <stop offset="1" stop-color="#012c32"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+    <marker id="rest" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8dbfae"/>
+    </marker>
+    <marker id="evt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#7ba7c2"/>
+    </marker>
+    <marker id="aux" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9bb4d4"/>
+    </marker>
+    <g id="db">
+      <path d="M0 10a32 10 0 0 0 64 0v38a32 10 0 0 1-64 0z" fill="#013f47" stroke="#9bb4d4" stroke-width="2"/>
+      <ellipse cx="32" cy="10" rx="32" ry="10" fill="#0b4a52" stroke="#9bb4d4" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <!-- Título -->
+  <text x="80" y="78" font-size="20" fill="#8dbfae">// arquitetura · microsserviços</text>
+  <text x="80" y="138" font-size="56" font-weight="700" fill="#f7fbfa">Backend Mineradora</text>
+  <text x="80" y="180" font-size="24" fill="#a9c4c4">Java · Quarkus · Apache Kafka · Keycloak · PostgreSQL</text>
+
+  <!-- Domínio interno -->
+  <rect x="60" y="215" width="1180" height="640" rx="24" fill="#ffffff" fill-opacity="0.02" stroke="#5f8f8f" stroke-dasharray="8 8" stroke-width="2"/>
+  <text x="84" y="838" font-size="16" fill="#7fa3a3">domínio interno</text>
+
+  <!-- Conexões REST -->
+  <g stroke="#8dbfae" stroke-width="3" fill="none">
+    <path d="M630 322V376" marker-end="url(#rest)"/>
+    <path d="M330 462L280 536" marker-end="url(#rest)"/>
+    <path d="M930 462L980 536" marker-end="url(#rest)"/>
+  </g>
+  <!-- JWT / Keycloak -->
+  <path d="M842 282H926" stroke="#9bb4d4" stroke-width="3" stroke-dasharray="6 6" fill="none" marker-start="url(#aux)" marker-end="url(#aux)"/>
+  <text x="884" y="270" font-size="15" fill="#9bb4d4" text-anchor="middle">JWT</text>
+  <path d="M1060 324V420H1084" stroke="#9bb4d4" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+
+  <!-- Eventos Kafka -->
+  <g stroke="#7ba7c2" stroke-width="3" stroke-dasharray="10 7" fill="none">
+    <path d="M856 590H746" marker-end="url(#evt)"/>
+    <path d="M518 590H406" marker-end="url(#evt)"/>
+    <path d="M630 716V630" marker-end="url(#evt)"/>
+  </g>
+
+  <!-- Bancos, CSV e API externa -->
+  <g stroke="#9bb4d4" stroke-width="2.5" fill="none">
+    <path d="M200 642V706"/>
+    <path d="M330 642V722H360" marker-end="url(#aux)"/>
+    <path d="M1060 642V706"/>
+    <path d="M772 764H850"/>
+    <path d="M772 790H1296" marker-end="url(#aux)"/>
+  </g>
+
+  <!-- Client -->
+  <rect x="418" y="240" width="424" height="82" rx="16" fill="#0b4a52" stroke="#8dbfae" stroke-width="2.5"/>
+  <text x="630" y="274" font-size="24" font-weight="700" fill="#f7fbfa" text-anchor="middle">Client</text>
+  <text x="630" y="304" font-size="17" fill="#a9c4c4" text-anchor="middle">Postman · Swagger · OpenAPI</text>
+
+  <!-- Keycloak -->
+  <rect x="930" y="240" width="260" height="82" rx="16" fill="#0b4a52" stroke="#9bb4d4" stroke-width="2.5"/>
+  <text x="1060" y="274" font-size="24" font-weight="700" fill="#f7fbfa" text-anchor="middle">Keycloak</text>
+  <text x="1060" y="304" font-size="17" fill="#a9c4c4" text-anchor="middle">autenticação · JWT</text>
+
+  <!-- Gateway / BFF -->
+  <rect x="180" y="380" width="904" height="82" rx="16" fill="#8dbfae" fill-opacity="0.16" stroke="#8dbfae" stroke-width="2.5"/>
+  <text x="630" y="415" font-size="26" font-weight="700" fill="#f7fbfa" text-anchor="middle">Gateway / Backend for Frontend</text>
+  <text x="630" y="444" font-size="17" fill="#a9c4c4" text-anchor="middle">Quarkus · REST seguro entre microsserviços</text>
+
+  <!-- Report -->
+  <rect x="120" y="540" width="282" height="102" rx="16" fill="#0b4a52" stroke="#8dbfae" stroke-width="2.5"/>
+  <text x="261" y="582" font-size="24" font-weight="700" fill="#f7fbfa" text-anchor="middle">ms-report</text>
+  <text x="261" y="612" font-size="17" fill="#a9c4c4" text-anchor="middle">Quarkus · REST</text>
+
+  <!-- Kafka -->
+  <rect x="522" y="552" width="220" height="76" rx="38" fill="#7ba7c2" fill-opacity="0.2" stroke="#7ba7c2" stroke-width="2.5"/>
+  <text x="632" y="584" font-size="22" font-weight="700" fill="#f7fbfa" text-anchor="middle">Apache Kafka</text>
+  <text x="632" y="610" font-size="15" fill="#a9c4c4" text-anchor="middle">eventos</text>
+
+  <!-- Proposta -->
+  <rect x="860" y="540" width="282" height="102" rx="16" fill="#0b4a52" stroke="#8dbfae" stroke-width="2.5"/>
+  <text x="1001" y="582" font-size="24" font-weight="700" fill="#f7fbfa" text-anchor="middle">ms-proposta</text>
+  <text x="1001" y="612" font-size="17" fill="#a9c4c4" text-anchor="middle">Quarkus · REST</text>
+
+  <!-- Cotação -->
+  <rect x="490" y="720" width="282" height="96" rx="16" fill="#0b4a52" stroke="#8dbfae" stroke-width="2.5"/>
+  <text x="631" y="760" font-size="24" font-weight="700" fill="#f7fbfa" text-anchor="middle">ms-cotação</text>
+  <text x="631" y="790" font-size="17" fill="#a9c4c4" text-anchor="middle">Quarkus · cliente REST</text>
+
+  <!-- Bancos -->
+  <use href="#db" x="168" y="708"/>
+  <use href="#db" x="1028" y="708"/>
+  <use href="#db" x="852" y="734"/>
+  <text x="200" y="792" font-size="14" fill="#9bb4d4" text-anchor="middle">PostgreSQL</text>
+  <text x="1060" y="792" font-size="14" fill="#9bb4d4" text-anchor="middle">PostgreSQL</text>
+  <text x="884" y="818" font-size="14" fill="#9bb4d4" text-anchor="middle">PostgreSQL</text>
+
+  <!-- CSV -->
+  <path d="M366 700h40l16 16v40h-56z" fill="#0b4a52" stroke="#9bb4d4" stroke-width="2"/>
+  <path d="M406 700v16h16" fill="none" stroke="#9bb4d4" stroke-width="2"/>
+  <text x="394" y="744" font-size="13" font-weight="700" fill="#f7fbfa" text-anchor="middle">CSV</text>
+  <text x="394" y="780" font-size="14" fill="#9bb4d4" text-anchor="middle">relatórios</text>
+
+  <!-- API externa -->
+  <rect x="1300" y="740" width="250" height="96" rx="16" fill="none" stroke="#9bb4d4" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="1425" y="780" font-size="20" font-weight="700" fill="#f7fbfa" text-anchor="middle">API externa</text>
+  <text x="1425" y="808" font-size="16" fill="#a9c4c4" text-anchor="middle">cotação USD-BRL</text>
+
+  <!-- Legenda -->
+  <g font-size="16" fill="#a9c4c4">
+    <path d="M1300 262H1352" stroke="#8dbfae" stroke-width="3" marker-end="url(#rest)"/>
+    <text x="1366" y="267">REST</text>
+    <path d="M1300 302H1352" stroke="#7ba7c2" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#evt)"/>
+    <text x="1366" y="307">eventos Kafka</text>
+    <path d="M1300 342H1352" stroke="#9bb4d4" stroke-width="3" stroke-dasharray="6 6"/>
+    <text x="1366" y="347">segurança (JWT)</text>
+  </g>
+</svg>
