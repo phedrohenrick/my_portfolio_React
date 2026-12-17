@@ -6,6 +6,8 @@ export type Project = {
   // Uma frase curta: aparece no carrossel e nos cards laterais.
   summary: Localized;
   image: string;
+  // Cor de fundo do quadro 16:9. Com ela, a imagem aparece inteira em vez de ser cortada.
+  imageBg?: string;
   repo?: string;
   demo?: string;
   tags: string[];
@@ -27,6 +29,7 @@ export const projects: Project[] = [
       en: "Multi-tenant digital menu SaaS I built from scratch, from the Spring Boot backend to the React frontend.",
     },
     image: img("priatoo.png"),
+    imageBg: "#3a2323",
     demo: "https://priatoo.com.br",
     tags: ["java-21", "spring-boot", "keycloak", "postgresql", "react"],
     slot: "carousel",

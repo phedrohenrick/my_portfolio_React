@@ -17,9 +17,9 @@ const Articles = ({ embedded = false }: { embedded?: boolean }) => {
       id="artigos"
       className={embedded ? "mt-16 scroll-mt-8" : "mx-auto w-full max-w-6xl px-4 md:px-8 py-16 md:py-24"}
     >
-      <header className="mb-10 text-center">
-        <h2 className="font-mono text-2xl font-bold tracking-tight text-abyss">{t("artTitle")}</h2>
-        <p className="mt-2 font-mono text-base text-mist">{t("artSubtitle")}</p>
+      <header className="mb-6">
+        <h3 className="font-sans text-2xl font-bold tracking-tight">{t("artTitle")}</h3>
+        <p className="mt-2 font-mono text-sm text-mist">{t("artSubtitle")}</p>
       </header>
       <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {articles.map((a) => (
@@ -32,9 +32,9 @@ const Articles = ({ embedded = false }: { embedded?: boolean }) => {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-abyss/90 via-abyss/30 to-transparent" aria-hidden="true" />
-                <h3 className="absolute inset-x-0 bottom-0 p-4 font-mono text-sm font-bold leading-snug text-white">
+                <h4 className="absolute inset-x-0 bottom-0 p-4 font-mono text-sm font-bold leading-snug text-white">
                   {l(a.title)}
-                </h3>
+                </h4>
               </div>
               <p className="mt-3 font-mono text-sm leading-relaxed text-mist">{l(a.summary)}</p>
               <p className="mt-2 font-mono text-xs text-mist/80">{formatArticleDate(a.date, lang)}</p>

@@ -1,18 +1,31 @@
-import { useTranslation } from "react-i18next";
+import type { ReactNode } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import Avatar from "../../../../assets/images/Avatar1.png";
-import TypingEffect from "../../../../components/Animations/TypingEffect";
 import Icon from "../../../../components/ui/Icon";
 import LangToggle from "../../../../components/ui/LangToggle";
 import OceanWaves from "../../../../components/ui/OceanWaves";
-import Rich from "../../../../components/ui/Rich";
 import { social } from "../../../../data/social";
+
+// Link do texto do topo: ícone da marca + nome em laranja, sem negrito. O conteúdo vem da tradução, pelo <Trans>.
+const HeroLink = ({ href, icon, children }: { href: string; icon: ReactNode; children?: ReactNode }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noreferrer"
+    className="whitespace-nowrap font-normal text-buoy underline-offset-4 transition-colors hover:text-buoy-light hover:underline"
+  >
+    <span aria-hidden="true" className="mr-1.5 inline-block align-[-0.15em]">
+      {icon}
+    </span>
+    {children}
+  </a>
+);
 
 const Hero = () => {
   const { t } = useTranslation();
 
   const socials = [
     { name: "github", href: social.github, label: "GitHub" },
-    { name: "linkedin", href: social.linkedin, label: "LinkedIn" },
     { name: "instagram", href: social.instagram, label: "Instagram" },
   ] as const;
 
@@ -46,31 +59,15 @@ const Hero = () => {
           </div>
 
           <div className="flex flex-col items-center text-center">
-            <p className="max-w-xl font-mono text-base leading-loose md:text-lg">
-              <Rich text={t("heroPitch")} className="font-semibold text-seafoam" />
-            </p>
-
-            <p className="mt-4 font-mono text-sm text-white/70">
-              <span className="text-seafoam">$ </span>
-              <TypingEffect text={t("heroTerminal")} delay={400} speed={40} />
-            </p>
-
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <a
-                href={social.cv}
-                download
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-mono text-sm font-medium text-abyss hover:bg-seafoam"
-              >
-                <Icon name="download" size={16} />
-                {t("btnCv")}
-              </a>
-              <a
-                href="#contato"
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 font-mono text-sm font-medium text-white hover:bg-white/10"
-              >
-                <Icon name="mail" size={16} />
-                {t("btnContact")}
-              </a>
+            <div className="max-w-xl space-y-6 font-mono text-[15px] font-light leading-loose text-white/90 md:text-base md:leading-loose">
+              <p>
+                <Trans i18nKey="heroPitch" components={{
+                    tdc: <HeroLink href={social.tdc} icon={<img src="/images/tdc.png" alt="" className="h-[1.15em] w-auto" />} />,
+                  }} />
+              </p>
+              <p>
+                <Trans i18nKey="heroJourney" components={{ linkedin: <HeroLink href={social.linkedin} icon={<Icon name="linkedin" size={16} />} /> }} />
+              </p>
             </div>
 
             <div className="mt-8 flex items-center gap-4">

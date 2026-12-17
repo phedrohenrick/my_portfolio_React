@@ -6,6 +6,7 @@ import SectionHeader from "../../../../components/ui/SectionHeader";
 import { recommendations } from "../../../../data/recommendations";
 import { social } from "../../../../data/social";
 import { useLocalized } from "../../../../hooks/useLocalized";
+import { sectionComment } from "../../../../lib/sections";
 
 const Recommendations = () => {
   const { t } = useTranslation();
@@ -21,7 +22,7 @@ const Recommendations = () => {
 
   return (
     <section id="recomendacoes" className="mx-auto w-full max-w-6xl px-4 md:px-8 py-16 md:py-24">
-      <SectionHeader comment={t("recComment")} title={t("recTitle")} subtitle={t("recSubtitle")} />
+      <SectionHeader comment={sectionComment("recommendations", t("recComment"))} title={t("recTitle")} subtitle={t("recSubtitle")} />
       <ul className={listClass}>
         {recommendations.map((r) => (
           <li key={r.name} className={strip ? "w-80 shrink-0 snap-start" : ""}>

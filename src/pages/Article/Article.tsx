@@ -91,7 +91,7 @@ const ArticlePage = () => {
             <Icon name="arrow" size={16} className="rotate-180 transition-transform group-hover:-translate-x-1" />
             {t("artBack")}
           </Link>
-          <p className="mt-6 font-mono text-sm text-seafoam">~/artigos/{article.slug}</p>
+          <p className="mt-6 font-mono text-sm text-buoy">~/artigos/{article.slug}</p>
           <h1 className="mt-2 max-w-3xl font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
             {l(article.title)}
           </h1>
@@ -150,7 +150,7 @@ const ArticlePage = () => {
                     <a
                       href={`#${h.id}`}
                       className={`-ml-px block border-l-2 py-0.5 pl-3 font-mono text-xs leading-relaxed transition-colors ${
-                        active === h.id ? "border-lagoon text-abyss" : "border-transparent text-mist hover:text-abyss"
+                        active === h.id ? "border-buoy text-abyss" : "border-transparent text-mist hover:text-abyss"
                       }`}
                     >
                       {h.text}

@@ -1,59 +1,57 @@
-Aqui está o README traduzido e melhor estruturado para o seu portfólio:  
+# Portfólio — Phedro Henrick
 
----
+Meu site pessoal, em português e inglês: [phedev.com.br](https://www.phedev.com.br).
+A ideia visual é um "diário de bordo": mar e tecnologia, com ondas interativas no topo.
 
-# Meu Portfólio – React + TypeScript + Vite  
+## Tecnologias
 
-Bem-vindo ao meu portfólio! Este projeto exibe minhas habilidades, projetos e experiência como desenvolvedor. Construído com **React, TypeScript e Vite**, ele oferece uma experiência rápida e otimizada para o usuário.  
+- **React 18 + TypeScript + Vite**
+- **Tailwind CSS**: cores e fontes em `tailwind.config.js`
+- **framer-motion**: animações, respeitando `prefers-reduced-motion`
+- **react-router-dom**: rotas `/` e `/artigos/:slug`
+- **i18next**: textos em PT e EN
+- **Vercel**: hospedagem, Analytics e a função `api/comments.ts`
+- **Upstash Redis**: comentários dos artigos
 
-## 🛠️ Tecnologias Utilizadas  
-- **React** – Biblioteca para construção de interfaces interativas  
-- **TypeScript** – JavaScript tipado para melhor manutenção do código  
-- **Vite** – Ambiente de desenvolvimento moderno e rápido  
-- **Styled Components** – Estilização baseada em componentes  
-- **Framer Motion** – Animações para uma experiência dinâmica  
-- **Swiper.js** – Carrossel para exibição de projetos  
-- **Material UI** – Componentes de UI para um design profissional  
+## Como rodar
 
-## Funcionalidades  
-✅ **Totalmente Responsivo** – Adapta-se a todos os tamanhos de tela  
-✅ **Animações Suaves** – Melhor experiência com Framer Motion  
-✅ **Exibição de Projetos** – Showcase interativo usando Swiper.js  
-✅ **Seção de Contato** – Fácil comunicação comigo  
-✅ **Alto Desempenho** – Otimizado com Vite  
+Requer Node 24.
 
-## 📷 Prévia  
-![Prévia do Portfólio](https://seu-link-de-imagem.com) *(Substitua pelo link real da imagem)*  
-
-## Como Rodar o Projeto  
-
-### Clone o repositório  
 ```bash
-git clone https://github.com/phedrohenrick/meu-portfolio.git
-cd meu-portfolio
-```
-
-### Instale as dependências  
-```bash
+git clone https://github.com/phedrohenrick/my_portfolio_React.git
+cd my_portfolio_React
 npm install
-```
-
-### Inicie o servidor de desenvolvimento  
-```bash
 npm run dev
 ```
 
-### Gere a versão de produção  
-```bash
-npm run build
-```
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | servidor de desenvolvimento |
+| `npm run build` | checagem de tipos e build de produção |
+| `npm run preview` | serve o build localmente |
+| `npm run lint` | ESLint |
 
-##  Contato  
-Se quiser colaborar ou tiver alguma dúvida, entre em contato:  
- Email: phedrohenrickdasilva@gmail.com 
- [LinkedIn](https://linkedin.com/in/phedrohenrick)  
- [GitHub](https://github.com/phedrohenrick)  
+### Comentários
 
----
+O `npm run dev` não executa a API, então os comentários não carregam nele. Para testá-los, use
+`vercel dev` com as variáveis `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN`
+(ou `KV_REST_API_URL` e `KV_REST_API_TOKEN`, criadas pela integração da Vercel).
 
-Esse README deixa seu repositório mais organizado e profissional. Quer personalizar mais alguma coisa? 🚀
+## Onde editar
+
+| Conteúdo | Arquivo |
+|---|---|
+| Sobre e ferramentas | `src/data/about.ts` |
+| Experiência | `src/data/experience.ts` |
+| Projetos | `src/data/projects.ts` |
+| Conquistas (lista vazia = seção oculta) | `src/data/achievements.ts` |
+| Recomendações | `src/data/recommendations.ts` |
+| Artigos | `src/data/articles/` |
+| Links e contato | `src/data/social.ts` |
+| Textos de interface | `src/locale/pt.json` e `en.json` |
+
+A numeração das seções é calculada em `src/lib/sections.ts`.
+
+## Contato
+
+[LinkedIn](https://www.linkedin.com/in/phedroleao) · [GitHub](https://github.com/phedrohenrick) · phedrohenrickdasilva@gmail.com

@@ -5,6 +5,7 @@ import Reveal from "../../../../components/ui/Reveal";
 import SectionHeader from "../../../../components/ui/SectionHeader";
 import { achievements } from "../../../../data/achievements";
 import { useLocalized } from "../../../../hooks/useLocalized";
+import { sectionComment } from "../../../../lib/sections";
 
 const Achievements = () => {
   const { t } = useTranslation();
@@ -14,7 +15,7 @@ const Achievements = () => {
 
   return (
     <section id="conquistas" className="mx-auto w-full max-w-6xl px-4 md:px-8 py-16 md:py-24">
-      <SectionHeader comment={t("achComment")} title={t("achTitle")} subtitle={t("achSubtitle")} />
+      <SectionHeader comment={sectionComment("achievements", t("achComment"))} title={t("achTitle")} subtitle={t("achSubtitle")} />
       <div className="grid gap-4 md:grid-cols-2">
         {achievements.map((a, i) => (
           <Reveal key={`${a.year}-${i}`}>

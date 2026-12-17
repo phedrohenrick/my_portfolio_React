@@ -1,16 +1,16 @@
 import { useTranslation } from "react-i18next";
-import Card from "../../../../components/ui/Card";
 import LinkCard from "../../../../components/ui/LinkCard";
 import Reveal from "../../../../components/ui/Reveal";
 import Rich from "../../../../components/ui/Rich";
 import SectionHeader from "../../../../components/ui/SectionHeader";
 import Tag from "../../../../components/ui/Tag";
 import TechCloud from "../../../../components/ui/TechCloud";
-import { aboutParagraphs, aboutPhoto, nowBlock, techCloud, toolbox } from "../../../../data/about";
+import { aboutParagraphs, aboutPhoto, techCloud, toolbox } from "../../../../data/about";
 import { channels } from "../../../../data/bookshelf";
 import Articles from "../Articles/Articles";
 import { learningItems } from "../../../../data/learning";
 import { useLocalized } from "../../../../hooks/useLocalized";
+import { sectionComment } from "../../../../lib/sections";
 
 const toneCycle = ["seaglass", "tide", "lagoon", "seafoam"] as const;
 
@@ -21,38 +21,14 @@ const About = () => {
   return (
     <section id="sobre" className="mx-auto w-full max-w-6xl px-4 md:px-8 py-16 md:py-24">
       <Reveal>
-        <SectionHeader comment={t("aboutComment")} title={t("aboutTitle")} />
-        <div className="space-y-4 font-mono text-base leading-8 text-abyss">
+        <SectionHeader comment={sectionComment("about", t("aboutComment"))} title={t("aboutTitle")} />
+        <div className="space-y-6 font-mono text-base leading-8 text-abyss">
           {aboutParagraphs.map((p, i) => (
             <p key={i}>
               <Rich text={l(p)} />
             </p>
           ))}
         </div>
-      </Reveal>
-
-      <Reveal className="mt-8">
-        <Card className="p-5">
-          <p className="flex items-center gap-3 font-mono text-sm font-medium text-lagoon-ink">
-            <span className="relative flex h-3 w-3" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-sonar rounded-full bg-lagoon" />
-              <span className="relative inline-flex h-3 w-3 rounded-full bg-lagoon" />
-            </span>
-            {t("nowLabel")}
-          </p>
-          <dl className="mt-3 space-y-1 font-mono text-sm">
-            <div className="flex flex-wrap gap-x-2">
-              <dt className="text-mist">{t("nowWorking")}</dt>
-              <dd>{l(nowBlock.working)}</dd>
-            </div>
-            {nowBlock.next && (
-              <div className="flex flex-wrap gap-x-2">
-                <dt className="text-mist">{t("nowNext")}</dt>
-                <dd>{l(nowBlock.next)}</dd>
-              </div>
-            )}
-          </dl>
-        </Card>
       </Reveal>
 
       {aboutPhoto && (

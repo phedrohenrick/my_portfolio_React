@@ -1,10 +1,12 @@
 import { useTranslation } from "react-i18next";
 import Icon from "../../../../components/ui/Icon";
 import Reveal from "../../../../components/ui/Reveal";
+import SectionHeader from "../../../../components/ui/SectionHeader";
 import Tag from "../../../../components/ui/Tag";
 import { githubRepoCount, projects, type Project } from "../../../../data/projects";
 import { social } from "../../../../data/social";
 import { useLocalized } from "../../../../hooks/useLocalized";
+import { sectionComment } from "../../../../lib/sections";
 import ProjectCarousel from "./ProjectCarousel";
 
 const SideCard = ({ project }: { project: Project }) => {
@@ -56,17 +58,15 @@ const Projects = () => {
 
   return (
     <section id="projetos" className="mx-auto w-full max-w-6xl px-4 md:px-8 py-16 md:py-24">
-      <header className="mb-10 text-center">
-        <p className="font-mono text-sm text-mist">{t("projComment")}</p>
-        <h2 className="mt-1 font-mono text-3xl font-bold tracking-tight text-abyss md:text-4xl">{t("projTitle")}</h2>
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-3 font-mono text-base text-mist">
+      <SectionHeader comment={sectionComment("projects", t("projComment"))} title={t("projTitle")}>
+        <div className="mt-2 flex flex-wrap items-center gap-3 font-mono text-sm text-mist">
           <p>
             {t("projSubtitle")}{" "}
             <a
               href={social.github}
               target="_blank"
               rel="noreferrer"
-              className="text-lagoon-ink underline decoration-seafoam decoration-2 underline-offset-4 hover:text-abyss"
+              className="text-lagoon-ink underline decoration-buoy decoration-2 underline-offset-4 hover:text-abyss"
             >
               {t("projGithub")}
             </a>
@@ -81,7 +81,7 @@ const Projects = () => {
             {t("projRepoCount", { count: githubRepoCount })}
           </a>
         </div>
-      </header>
+      </SectionHeader>
 
       <Reveal>
         <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">

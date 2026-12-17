@@ -3,31 +3,17 @@ import type { Localized, Photo } from "./types";
 // Marcação: **palavra** vira destaque em seaglass-ink.
 export const aboutParagraphs: Localized[] = [
   {
-    pt: "Sou o **Phedro**, **desenvolvedor Java backend** numa plataforma de inscrições, pagamentos e credenciamento que atende **dezenas de milhares de participantes** por evento.",
-    en: "I'm **Phedro**, a **Java backend developer** on a registration, payments, and check-in platform serving **tens of thousands of attendees** per event.",
+    pt: "Sou desenvolvedor de software com experiência em sistemas de alto tráfego de dados e escaláveis.",
+    en: "I'm a software developer with experience in scalable, high-traffic data systems.",
   },
   {
-    pt: "Trabalho com **Java 17/21, Spring Boot e Quarkus**, microsserviços REST, Apache Kafka e AWS, do desenho da solução ao deploy com CI/CD e testes automatizados.",
-    en: "I work with **Java 17/21, Spring Boot, and Quarkus**, REST microservices, Apache Kafka, and AWS, from solution design to deployment with CI/CD and automated tests.",
-  },
-  {
-    pt: "Também participo do planejamento do fluxo de desenvolvimento e uso **IA** para ganhar produtividade e qualidade de código.",
-    en: "I also help plan the development workflow and use **AI tools** to boost productivity and code quality.",
+    pt: "Sou otimista, acredito que junto a boas pessoas e boas ideias sou capaz de qualquer coisa.",
+    en: "I'm an optimist: I believe that, alongside good people and good ideas, I'm capable of anything.",
   },
 ];
 
 // TODO: foto pessoal opcional da seção Sobre (ex.: { src: "/images/about/foto.jpg", alt: { pt: "...", en: "..." } })
 export const aboutPhoto: Photo | null = null;
-
-// Bloco "agora": usa só o que já está no código (Global Code / sistemas do TDC).
-export const nowBlock = {
-  working: {
-    pt: "backend Java na Global Code, nos sistemas do TDC",
-    en: "Java backend at Global Code, on the TDC systems",
-  },
-  // TODO: "próximo passo" — preencher com o que você quer fazer em seguida; vazio = linha não aparece.
-  next: null as Localized | null,
-};
 
 export type ToolGroup = { name: Localized; tags: string[] };
 

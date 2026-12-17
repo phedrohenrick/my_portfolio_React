@@ -6,6 +6,7 @@ import PhotoStrip from "../../../../components/ui/PhotoStrip";
 import SectionHeader from "../../../../components/ui/SectionHeader";
 import { experiences } from "../../../../data/experience";
 import { useLocalized } from "../../../../hooks/useLocalized";
+import { sectionComment } from "../../../../lib/sections";
 
 const DOT_OFFSET = 14;
 
@@ -54,7 +55,7 @@ const Experience = () => {
 
   return (
     <section id="experiencia" className="mx-auto w-full max-w-6xl px-4 md:px-8 py-16 md:py-24">
-      <SectionHeader comment={t("expComment")} title={t("expTitle")} subtitle={t("expSubtitle")} />
+      <SectionHeader comment={sectionComment("experience", t("expComment"))} title={t("expTitle")} subtitle={t("expSubtitle")} />
 
       <div ref={trackRef} className="relative pl-10">
         <div aria-hidden="true" className="absolute bottom-0 left-[11px] top-0 w-0.5 -translate-x-1/2 rounded bg-line" />
@@ -73,7 +74,7 @@ const Experience = () => {
               style={{ y, marginLeft: -10, marginTop: -10 }}
             >
               <motion.div
-                className="h-5 w-5 rounded-full border-[3px] border-white bg-seaglass shadow-[0_0_0_4px_rgba(111,168,168,0.25)]"
+                className="h-5 w-5 rounded-full border-[3px] border-white bg-buoy shadow-[0_0_0_4px_rgba(242,138,78,0.28)]"
                 animate={{ x: [-2, 2, -2], rotate: [-6, 6, -6] }}
                 transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
               />

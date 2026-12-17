@@ -23,8 +23,6 @@ const ProjectCarousel = ({ items }: { items: Project[] }) => {
     if (e.key === "ArrowRight") go(1);
   };
 
-  const arrowClass =
-    "absolute top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-abyss/55 text-white backdrop-blur-sm transition hover:bg-abyss/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-seafoam";
   const roundBtn =
     "grid h-11 w-11 place-items-center rounded-full transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-seafoam";
 
@@ -61,20 +59,10 @@ const ProjectCarousel = ({ items }: { items: Project[] }) => {
               else if (info.offset.x > 60) go(-1);
             }}
             draggable={false}
-            className="absolute inset-0 h-full w-full cursor-grab select-none object-cover active:cursor-grabbing"
+            style={{ backgroundColor: project.imageBg }}
+            className={`absolute inset-0 h-full w-full cursor-grab select-none active:cursor-grabbing ${project.imageBg ? "object-contain" : "object-cover"}`}
           />
         </AnimatePresence>
-
-        {items.length > 1 && (
-          <>
-            <button type="button" onClick={() => go(-1)} aria-label={t("projPrev")} className={`${arrowClass} left-3`}>
-              <Icon name="arrow" size={20} className="rotate-180" />
-            </button>
-            <button type="button" onClick={() => go(1)} aria-label={t("projNext")} className={`${arrowClass} right-3`}>
-              <Icon name="arrow" size={20} />
-            </button>
-          </>
-        )}
       </div>
 
       <div className="flex flex-1 flex-col p-5 md:p-6">
@@ -107,7 +95,7 @@ const ProjectCarousel = ({ items }: { items: Project[] }) => {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`${t("projDemo")}: ${project.title}`}
-                    className={`${roundBtn} bg-white text-abyss hover:bg-seafoam`}
+                    className={`${roundBtn} bg-buoy text-abyss hover:bg-buoy-light`}
                   >
                     <Icon name="external" size={18} />
                   </a>
@@ -135,13 +123,31 @@ const ProjectCarousel = ({ items }: { items: Project[] }) => {
                   onClick={() => goTo(i)}
                   aria-label={t("projGoTo", { n: i + 1 })}
                   aria-current={i === index}
-                  className={`h-2 rounded-full transition-all ${i === index ? "w-7 bg-seafoam" : "w-2 bg-white/30 hover:bg-white/50"}`}
+                  className={`h-2 rounded-full transition-all ${i === index ? "w-7 bg-buoy" : "w-2 bg-white/30 hover:bg-white/50"}`}
                 />
               ))}
             </div>
-            <p className="font-mono text-xs tracking-widest text-white/60">
-              {pad(index + 1)} / {pad(items.length)}
-            </p>
+            <div className="flex items-center gap-2">
+              <p className="mr-2 font-mono text-xs tracking-widest text-white/60">
+                {pad(index + 1)} / {pad(items.length)}
+              </p>
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label={t("projPrev")}
+                className={`${roundBtn} border border-white/25 hover:bg-white/10`}
+              >
+                <Icon name="arrow" size={18} className="rotate-180" />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label={t("projNext")}
+                className={`${roundBtn} border border-white/25 hover:bg-white/10`}
+              >
+                <Icon name="arrow" size={18} />
+              </button>
+            </div>
           </div>
         )}
       </div>
