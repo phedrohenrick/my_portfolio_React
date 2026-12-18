@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import Avatar from "../../../../assets/images/Avatar1.png";
 import Icon from "../../../../components/ui/Icon";
@@ -54,7 +54,19 @@ const Hero = () => {
               <h1 className="mt-1 font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
                 Phedro Henrick
               </h1>
-              <p className="mt-2 font-mono text-sm text-white/70 md:text-base">{t("heroRole")}</p>
+              <p className="mt-2 font-mono text-sm text-white/70 md:mx-auto md:max-w-[26rem] md:text-base">
+                {/* A linha só quebra entre os itens, nunca no meio de "spring boot". */}
+                {t("heroRole")
+                  .split(" · ")
+                  .map((item, i, all) => (
+                    <Fragment key={item}>
+                      <span className="whitespace-nowrap">
+                        {item}
+                        {i < all.length - 1 && " ·"}
+                      </span>{" "}
+                    </Fragment>
+                  ))}
+              </p>
             </div>
           </div>
 

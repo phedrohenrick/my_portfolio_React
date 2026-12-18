@@ -1,10 +1,13 @@
 import { achievements } from "../data/achievements";
+import { articles } from "../data/articles";
 import { recommendations } from "../data/recommendations";
 
 // Seções da home na ordem em que aparecem. As que estão sem conteúdo não são exibidas
 // e ficam fora da contagem, para a numeração não pular. O hero é a 01.
 const visible = [
   "hero",
+  "learning",
+  ...(articles.length > 0 ? ["articles"] : []),
   "about",
   "experience",
   "projects",
@@ -13,7 +16,7 @@ const visible = [
   "contact",
 ];
 
-export type SectionId = "about" | "experience" | "projects" | "achievements" | "recommendations" | "contact";
+export type SectionId = "learning" | "articles" | "about" | "experience" | "projects" | "achievements" | "recommendations" | "contact";
 
 // "sobre" → "// 02 — sobre"
 export const sectionComment = (id: SectionId, label: string) =>

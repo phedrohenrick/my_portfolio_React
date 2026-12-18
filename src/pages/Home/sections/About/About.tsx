@@ -1,14 +1,10 @@
 import { useTranslation } from "react-i18next";
-import LinkCard from "../../../../components/ui/LinkCard";
 import Reveal from "../../../../components/ui/Reveal";
 import Rich from "../../../../components/ui/Rich";
 import SectionHeader from "../../../../components/ui/SectionHeader";
 import Tag from "../../../../components/ui/Tag";
 import TechCloud from "../../../../components/ui/TechCloud";
 import { aboutParagraphs, aboutPhoto, techCloud, toolbox } from "../../../../data/about";
-import { channels } from "../../../../data/bookshelf";
-import Articles from "../Articles/Articles";
-import { learningItems } from "../../../../data/learning";
 import { useLocalized } from "../../../../hooks/useLocalized";
 import { sectionComment } from "../../../../lib/sections";
 
@@ -22,53 +18,22 @@ const About = () => {
     <section id="sobre" className="mx-auto w-full max-w-6xl px-4 md:px-8 py-16 md:py-24">
       <Reveal>
         <SectionHeader comment={sectionComment("about", t("aboutComment"))} title={t("aboutTitle")} />
-        <div className="space-y-6 font-mono text-base leading-8 text-abyss">
-          {aboutParagraphs.map((p, i) => (
-            <p key={i}>
-              <Rich text={l(p)} />
-            </p>
-          ))}
-        </div>
-      </Reveal>
-
-      {aboutPhoto && (
-        <Reveal className="mt-10">
-          <img
-            src={aboutPhoto.src}
-            alt={l(aboutPhoto.alt)}
-            className="mx-auto max-h-[480px] w-auto max-w-full rounded-2xl border border-line"
-          />
-        </Reveal>
-      )}
-
-      <Reveal className="mt-16">
-        <h3 className="font-sans text-2xl font-bold tracking-tight">{t("learningTitle")}</h3>
-        <p className="mt-2 font-mono text-sm text-mist">{t("learningSubtitle")}</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {learningItems.map((item) => (
-            <LinkCard
-              key={item.href}
-              href={item.href}
-              title={item.title}
-              description={l(item.description)}
-              logo={<img src={item.logo} alt={l(item.logoAlt)} className="h-full w-full object-contain" />}
-            />
-          ))}
-        </div>
-
-        {/* Os livros que li (BookCarousel) saíram por enquanto; os artigos ocupam o lugar. */}
-        <Articles embedded />
-
-        {channels.length > 0 && (
-          <div className="mt-8">
-            <p className="font-mono text-xs uppercase tracking-widest text-mist">{t("shelfChannels")}</p>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
-              {channels.map((c) => (
-                <LinkCard key={c.link} href={c.link} title={c.name} description={l(c.why)} />
-              ))}
-            </div>
+        <div className={aboutPhoto ? "grid items-center gap-8 md:grid-cols-2 md:gap-12" : ""}>
+          <div className="space-y-6 font-mono text-base leading-8 text-abyss">
+            {aboutParagraphs.map((p, i) => (
+              <p key={i}>
+                <Rich text={l(p)} />
+              </p>
+            ))}
           </div>
-        )}
+          {aboutPhoto && (
+            <img
+              src={aboutPhoto.src}
+              alt={l(aboutPhoto.alt)}
+              className="w-full rounded-2xl border border-line object-cover shadow-[0_8px_24px_rgba(1,44,50,0.10)]"
+            />
+          )}
+        </div>
       </Reveal>
 
       <Reveal className="mt-16">

@@ -1,3 +1,4 @@
+import tdcConversa from "../assets/images/about/tdc-conversa.jpg";
 import type { Localized, Photo } from "./types";
 
 // Marcação: **palavra** vira destaque em seaglass-ink.
@@ -7,13 +8,19 @@ export const aboutParagraphs: Localized[] = [
     en: "I'm a software developer with experience in scalable, high-traffic data systems.",
   },
   {
-    pt: "Sou otimista, acredito que junto a boas pessoas e boas ideias sou capaz de qualquer coisa.",
+    pt: "Sou otimista, acredito que junto de boas pessoas e boas ideias sou capaz de qualquer coisa.",
     en: "I'm an optimist: I believe that, alongside good people and good ideas, I'm capable of anything.",
   },
 ];
 
-// TODO: foto pessoal opcional da seção Sobre (ex.: { src: "/images/about/foto.jpg", alt: { pt: "...", en: "..." } })
-export const aboutPhoto: Photo | null = null;
+// Foto ao lado do texto da seção Sobre. null = o texto ocupa a largura toda.
+export const aboutPhoto: Photo | null = {
+  src: tdcConversa,
+  alt: {
+    pt: "Phedro conversando numa mesa durante o TDC, com fone de rádio no ouvido",
+    en: "Phedro talking at a table during TDC, wearing a radio earpiece",
+  },
+};
 
 export type ToolGroup = { name: Localized; tags: string[] };
 

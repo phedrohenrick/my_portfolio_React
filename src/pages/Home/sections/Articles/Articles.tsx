@@ -1,26 +1,21 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import Reveal from "../../../../components/ui/Reveal";
+import SectionHeader from "../../../../components/ui/SectionHeader";
 import { articles } from "../../../../data/articles";
 import { useLocalized } from "../../../../hooks/useLocalized";
 import { formatArticleDate } from "../../../../lib/date";
+import { sectionComment } from "../../../../lib/sections";
 
-// embedded: dentro de outra seção (hoje, no lugar dos livros em "Sobre"), sem o espaçamento de seção.
-const Articles = ({ embedded = false }: { embedded?: boolean }) => {
+const Articles = () => {
   const { t } = useTranslation();
   const { l, lang } = useLocalized();
 
   if (articles.length === 0) return null;
 
   return (
-    <section
-      id="artigos"
-      className={embedded ? "mt-16 scroll-mt-8" : "mx-auto w-full max-w-6xl px-4 md:px-8 py-16 md:py-24"}
-    >
-      <header className="mb-6">
-        <h3 className="font-sans text-2xl font-bold tracking-tight">{t("artTitle")}</h3>
-        <p className="mt-2 font-mono text-sm text-mist">{t("artSubtitle")}</p>
-      </header>
+    <section id="artigos" className="mx-auto w-full max-w-6xl scroll-mt-8 px-4 py-16 md:px-8 md:py-24">
+      <SectionHeader comment={sectionComment("articles", t("artComment"))} title={t("artTitle")} subtitle={t("artSubtitle")} />
       <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {articles.map((a) => (
           <Reveal key={a.slug}>

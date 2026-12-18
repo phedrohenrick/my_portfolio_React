@@ -2,6 +2,8 @@ import { Helmet } from "react-helmet"
 import { useTranslation } from "react-i18next"
 import Hero from "./sections/Hero/Hero"
 import About from "./sections/About/About"
+import Learning from "./sections/Learning/Learning"
+import Articles from "./sections/Articles/Articles"
 import Experience from "./sections/Experience/Experience"
 import Projects from "./sections/Projects/Projects"
 import Achievements from "./sections/Achievements/Achievements"
@@ -28,6 +30,8 @@ const Home = () => {
         <link rel="canonical" href="https://www.phedev.com.br" />
       </Helmet>
       <Hero />
+      <Learning />
+      <Articles />
       <About />
       <Experience />
       <Projects />

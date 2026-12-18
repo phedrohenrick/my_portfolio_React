@@ -2,6 +2,7 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, us
 import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Icon from "../../../../components/ui/Icon";
+import Lifebuoy from "../../../../components/ui/Lifebuoy";
 import PhotoStrip from "../../../../components/ui/PhotoStrip";
 import SectionHeader from "../../../../components/ui/SectionHeader";
 import { experiences } from "../../../../data/experience";
@@ -71,13 +72,15 @@ const Experience = () => {
             <motion.div
               aria-hidden="true"
               className="absolute left-[11px] top-0 z-10"
-              style={{ y, marginLeft: -10, marginTop: -10 }}
+              style={{ y, marginLeft: -19, marginTop: -19 }}
             >
               <motion.div
-                className="h-5 w-5 rounded-full border-[3px] border-white bg-buoy shadow-[0_0_0_4px_rgba(242,138,78,0.28)]"
-                animate={{ x: [-2, 2, -2], rotate: [-6, 6, -6] }}
+                className="drop-shadow-[0_3px_4px_rgba(1,44,50,0.25)]"
+                animate={{ x: [-2, 2, -2], rotate: [-8, 8, -8] }}
                 transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-              />
+              >
+                <Lifebuoy size={38} />
+              </motion.div>
             </motion.div>
           </>
         )}
