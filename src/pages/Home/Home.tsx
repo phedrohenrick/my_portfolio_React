@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next"
 import Hero from "./sections/Hero/Hero"
 import About from "./sections/About/About"
 import Learning from "./sections/Learning/Learning"
+import Toolbox from "./sections/Toolbox/Toolbox"
 import Articles from "./sections/Articles/Articles"
 import Experience from "./sections/Experience/Experience"
 import Projects from "./sections/Projects/Projects"
@@ -31,10 +32,11 @@ const Home = () => {
       </Helmet>
       <Hero />
       <Learning />
-      <Articles />
-      <About />
-      <Experience />
+      <Toolbox />
       <Projects />
+      <About />
+      <Articles />
+      <Experience />
       <Achievements />
       <Recommendations />
       <Contact />

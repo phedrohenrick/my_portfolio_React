@@ -7,16 +7,17 @@ import { recommendations } from "../data/recommendations";
 const visible = [
   "hero",
   "learning",
-  ...(articles.length > 0 ? ["articles"] : []),
-  "about",
-  "experience",
+  "toolbox",
   "projects",
+  "about",
+  ...(articles.length > 0 ? ["articles"] : []),
+  "experience",
   ...(achievements.length > 0 ? ["achievements"] : []),
   ...(recommendations.length > 0 ? ["recommendations"] : []),
   "contact",
 ];
 
-export type SectionId = "learning" | "articles" | "about" | "experience" | "projects" | "achievements" | "recommendations" | "contact";
+export type SectionId = "learning" | "toolbox" | "articles" | "about" | "experience" | "projects" | "achievements" | "recommendations" | "contact";
 
 // "sobre" → "// 02 — sobre"
 export const sectionComment = (id: SectionId, label: string) =>
