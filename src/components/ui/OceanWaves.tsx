@@ -1,4 +1,4 @@
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion, type MotionValue } from "framer-motion";
 import { useEffect, useRef } from "react";
 import oceanSvg from "../../assets/images/AnimatedBackground/AnimatedBackground.svg?raw";
 
@@ -7,6 +7,20 @@ import oceanSvg from "../../assets/images/AnimatedBackground/AnimatedBackground.
 // O SVG é aplicado como "cover", centralizado na horizontal e alinhado embaixo.
 const VIEW_W = 1366;
 const VIEW_H = 633;
+// Altura da faixa de ondas na tela. O canvas pode ser mais alto (ocupa o hero todo),
+// para as ondas terem espaço para subir.
+const BAND_PX = 420;
+
+// Entrada: ao abrir a página, as camadas sobem de baixo, das de trás para as da frente.
+const INTRO_DELAY = 0.15; // s
+const INTRO_STAGGER = 0.11; // s entre uma camada e a seguinte
+const INTRO_DURATION = 0.9; // s por camada
+
+// Maré: com a rolagem (rise de 0 a 1), cada camada sobe até cobrir a tela,
+// começando pelas de trás. A última é a cor clara da página.
+const RISE_STAGGER = 0.5; // fração do progresso em que a última camada começa a subir
+const RISE_OVERSHOOT_PX = 90; // sobe um pouco além do topo, para as cristas não aparecerem
+const RISE_SWELL = 1.4; // enquanto sobe, cristas e vales ficam até (1 + 1.4)× mais altos
 
 // Física da superfície: cada coluna é uma mola ligada às vizinhas.
 const COLUMN_PX = 8;
@@ -46,6 +60,10 @@ const MAX_RIPPLES = 8;
 type Ripple = { x: number; born: number; strength: number };
 const clock = () => performance.now() / 1000;
 
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+const easeOutCubic = (x: number) => 1 - (1 - x) ** 3;
+const easeInOutCubic = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+
 const NUM_RE = /-?\d*\.?\d+(?:e-?\d+)?/g;
 
 type Layer = {
@@ -58,6 +76,8 @@ type Layer = {
   shift: number; // deslocamento lateral máximo, em unidades do viewBox
   top: number; // linha de base aproximada, para a zona de interação
   mean: number; // altura média da superfície, referência para amplificar cristas e vales
+  highest: number; // crista mais alta (menor y) entre as duas formas
+  lowest: number; // vale mais fundo (maior y) entre as duas formas
 };
 
 // Lê as camadas do SVG: cada <path> tem um <animate> de "d" e um <animateTransform> de translate.
@@ -70,23 +90,29 @@ const parseLayers = (svg: string): Layer[] => {
     const nums = (d: string) => (d.match(NUM_RE) ?? []).map(Number);
     const a = nums(frames[0]);
     const shiftValues = attr(m[3], "values").split(";").map(Number);
+    const b = nums(frames[1] ?? frames[0]);
     const surfaceYs = a.filter((y, n) => n % 2 === 1 && y < VIEW_H - 1);
+    const bothYs = [...surfaceYs, ...b.filter((y, n) => n % 2 === 1 && y < VIEW_H - 1)];
     layers.push({
       color: m[1],
       parts: frames[0].replace(NUM_RE, "\u0000").split("\u0000"),
       a,
-      b: nums(frames[1] ?? frames[0]),
+      b,
       dur: parseFloat(attr(m[2], "dur")) || 10,
       shiftBegin: parseFloat(attr(m[3], "begin")) || 0,
       shift: Math.max(...shiftValues, 0),
       top: a[1] ?? 400,
       mean: surfaceYs.reduce((sum, y) => sum + y, 0) / Math.max(1, surfaceYs.length),
+      highest: Math.min(...bothYs),
+      lowest: Math.max(...bothYs),
     });
   }
   return layers;
 };
 
 const LAYERS = parseLayers(oceanSvg);
+// Altura, em unidades do SVG, da crista mais alta (em repouso) até a base.
+const WAVE_SPAN = VIEW_H - Math.min(...LAYERS.map((l) => l.highest));
 
 // cubic-bezier(0.3, 0, 0.7, 1), o mesmo keySplines do SVG.
 const ease = (x: number) => {
@@ -108,7 +134,14 @@ const layerStiffness = (i: number) => STIFFNESS * (0.7 + (0.6 * i) / Math.max(1,
 
 type Surface = { h: Float32Array; v: Float32Array; e: Float32Array };
 
-const OceanWaves = ({ className = "" }: { className?: string }) => {
+type Props = {
+  className?: string;
+  rise?: MotionValue<number>;
+  // Altura máxima, em px a partir da base, que as cristas podem ocupar em repouso (para não cobrir o texto).
+  maxBand?: number;
+};
+
+const OceanWaves = ({ className = "", rise, maxBand }: Props) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduce = useReducedMotion();
 
@@ -120,7 +153,8 @@ const OceanWaves = ({ className = "" }: { className?: string }) => {
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let scale = 1;
+    let scale = 1; // escala vertical
+    let sx = 1; // escala horizontal: as ondas sempre cobrem a largura toda
     let offsetX = 0;
     let offsetY = 0;
     let columns = 0;
@@ -143,13 +177,17 @@ const OceanWaves = ({ className = "" }: { className?: string }) => {
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // As ondas são formas suaves: 1,5x já fica nítido e pinta bem menos pixels que 2x ou 3x.
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = rect.width;
       height = rect.height;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
-      scale = Math.max(width / VIEW_W, height / VIEW_H);
-      offsetX = (width - VIEW_W * scale) / 2;
+      sx = Math.max(width / VIEW_W, Math.min(height, BAND_PX) / VIEW_H);
+      scale = sx;
+      // Telas largas e baixas: a largura aumentaria as ondas até o texto. Achata a altura para caber no espaço livre.
+      if (maxBand !== undefined) scale = Math.max(sx * 0.4, Math.min(sx, maxBand / WAVE_SPAN));
+      offsetX = (width - VIEW_W * sx) / 2;
       offsetY = height - VIEW_H * scale;
       columns = Math.ceil(width / COLUMN_PX) + 1;
       surfaces = LAYERS.map(() => ({
@@ -169,34 +207,83 @@ const OceanWaves = ({ className = "" }: { className?: string }) => {
       return h[c] + (h[c + 1] - h[c]) * (p - c);
     };
 
-    const draw = (t: number) => {
+    // Deslocamento vertical de cada camada, em px (positivo = para baixo).
+    const introStart = clock();
+    const layerMotion = (layer: Layer, i: number, now: number, animated: boolean) => {
+      if (!animated) return { shift: 0, swell: 0 };
+      const surface = offsetY + layer.top * scale; // onde a crista está em repouso
+      // entrada: começa escondida abaixo da tela
+      const k = easeOutCubic(clamp01((now - introStart - INTRO_DELAY - i * INTRO_STAGGER) / INTRO_DURATION));
+      const hidden = (1 - k) * (height - surface + 40);
+      // maré: sobe até a crista passar do topo
+      const p = rise?.get() ?? 0;
+      const start = (i / Math.max(1, LAYERS.length - 1)) * RISE_STAGGER;
+      const r = easeInOutCubic(clamp01((p - start) / (1 - RISE_STAGGER)));
+      const lifted = r * (surface + RISE_OVERSHOOT_PX);
+      // ondulação extra no meio do movimento (zero parada embaixo e no topo)
+      const swell = RISE_SWELL * Math.sin(Math.PI * r) + 0.6 * Math.sin(Math.PI * k) * (1 - k);
+      return { shift: hidden - lifted, swell };
+    };
+
+    // Folga, em px, para cristas que crescem (ondulação, agitação, física) além da forma original.
+    const CREST_SLACK_PX = 150;
+
+    const draw = (t: number, animated = true) => {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const now = clock();
       ripples = ripples.filter((r) => now - r.born <= RIPPLE_LIFE);
+      const motions = LAYERS.map((layer, i) => layerMotion(layer, i, now, animated));
+      const crestY = (i: number) => offsetY + motions[i].shift + LAYERS[i].highest * scale;
+      const troughY = (i: number) => offsetY + motions[i].shift + LAYERS[i].lowest * scale;
+      // Uma camada cuja crista já passou do topo cobre a tela com as da frente: as de trás nem são desenhadas.
+      let first = 0;
+      for (let i = LAYERS.length - 1; i >= 0; i--) {
+        if (offsetY + motions[i].shift + LAYERS[i].lowest * scale + CREST_SLACK_PX < 0) {
+          first = i;
+          break;
+        }
+      }
       LAYERS.forEach((layer, i) => {
+        if (i < first) return;
+        if (crestY(i) - CREST_SLACK_PX > height) return; // ainda toda abaixo da tela (entrada)
+        // Fundo da camada: só até abaixo do vale mais fundo da camada da frente, que cobre o resto.
+        // A última vai até bem abaixo da tela, para não abrir vão quando sobe.
+        const floor =
+          i === LAYERS.length - 1
+            ? VIEW_H + (3 * height) / scale
+            : Math.max(
+                layer.lowest + CREST_SLACK_PX / scale,
+                (troughY(i + 1) + CREST_SLACK_PX - offsetY - motions[i].shift) / scale,
+              );
         // Forma: a → b → a ao longo de "dur" (linear, como no SVG).
         const phase = (t % layer.dur) / layer.dur;
         const k = phase < 0.5 ? phase * 2 : 2 - phase * 2;
         // Deslizamento lateral 0 → shift → 0 com easing e atraso por camada.
-        const sp = (((t - layer.shiftBegin) % layer.dur) + layer.dur) % layer.dur / layer.dur;
+        const sp = ((((t - layer.shiftBegin) % layer.dur) + layer.dur) % layer.dur) / layer.dur;
         const tx = layer.shift * (sp < 0.5 ? ease(sp * 2) : 1 - ease(sp * 2 - 1));
 
         const { h, e } = surfaces[i];
+        const { shift, swell } = motions[i];
         const chopDir = i % 2 === 0 ? 1 : -1;
         const chopLength = CHOP_WAVELENGTH * (0.85 + 0.03 * i);
         const chopPhase = (2 * Math.PI * t) / CHOP_PERIOD;
         let d = layer.parts[0];
         for (let n = 0; n < layer.a.length; n++) {
           let value = layer.a[n] + (layer.b[n] - layer.a[n]) * k;
+          if (n % 2 === 1 && value >= VIEW_H - 1) {
+            d += floor.toFixed(2) + layer.parts[n + 1];
+            continue;
+          }
           // Coordenadas y da superfície (não as do fechamento embaixo) recebem a interação.
           if (n % 2 === 1 && value < VIEW_H - 1) {
             const x = layer.a[n - 1] + (layer.b[n - 1] - layer.a[n - 1]) * k;
-            const screenX = offsetX + (x + tx) * scale;
+            const screenX = offsetX + (x + tx) * sx;
             const agitation = Math.min(
               MAX_AGITATION,
               sampleAt(e, screenX) + rippleAt(screenX, now) * (0.5 + 0.5 * layerWeight(i)),
             );
+            if (swell > 0.001) value = layer.mean + (value - layer.mean) * (1 + swell);
             if (agitation > 0.001) {
               value = layer.mean + (value - layer.mean) * (1 + AGITATION_AMPLIFY * agitation);
               value +=
@@ -208,7 +295,7 @@ const OceanWaves = ({ className = "" }: { className?: string }) => {
           }
           d += value.toFixed(2) + layer.parts[n + 1];
         }
-        ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * (offsetX + tx * scale), dpr * offsetY);
+        ctx.setTransform(dpr * sx, 0, 0, dpr * scale, dpr * (offsetX + tx * sx), dpr * (offsetY + shift));
         ctx.fillStyle = layer.color;
         ctx.fill(new Path2D(d));
       });
@@ -276,10 +363,10 @@ const OceanWaves = ({ className = "" }: { className?: string }) => {
     resize();
 
     if (reduce) {
-      draw(0);
+      draw(0, false);
       const ro = new ResizeObserver(() => {
         resize();
-        draw(0);
+        draw(0, false);
       });
       ro.observe(canvas);
       return () => ro.disconnect();
@@ -375,7 +462,7 @@ const OceanWaves = ({ className = "" }: { className?: string }) => {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [reduce]);
+  }, [reduce, rise, maxBand]);
 
   return <canvas ref={canvasRef} aria-hidden="true" className={`pointer-events-none block ${className}`} />;
 };
